@@ -1,0 +1,57 @@
+<div class="container">
+  <h2>Gerenciamento de Tarefas</h2>
+
+  <!-- Mensagem de erro -->
+  <div *ngIf="error" class="error-message">
+    ❌ {{ error }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">
+    ⏳ Carregando...
+  </div>
+
+  <!-- Formulário -->
+  <div class="form">
+    <h3>{{ selected.id ? 'Editar Tarefa' : 'Nova Tarefa' }}</h3>
+    <div class="form-group">
+      <label>ID:</label>
+      <input [(ngModel)]="selected.id" readonly [disabled]="!selected.id" />
+    </div>
+    <div class="form-group">
+      <label>Descrição:</label>
+      <input [(ngModel)]="selected.descricao" placeholder="Digite a descrição" />
+    </div>
+    <div class="form-actions">
+      <button (click)="save()" [disabled]="loading">{{ selected.id ? '✏️ Atualizar' : '➕ Criar' }}</button>
+      <button (click)="novo()" [disabled]="loading">🔄 Novo</button>
+    </div>
+  </div>
+
+  <!-- Tabela de tarefas -->
+  <div class="table-container">
+    <h3>Lista de Tarefas ({{ tarefas.length }} registros)</h3>
+    <table class="table" *ngIf="tarefas.length > 0; else noData">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Descrição</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of tarefas" [class.selected]="selected.id === t.id">
+          <td>{{ t.id }}</td>
+          <td>{{ t.descricao }}</td>
+          <td class="actions">
+            <button (click)="select(t)" [disabled]="loading" title="Editar">✏️ Editar</button>
+            <button (click)="remove(t)" [disabled]="loading" title="Excluir" class="delete">🗑️ Excluir</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noData>
+      <p class="no-data">📭 Nenhuma tarefa encontrada. <a href="#" (click)="novo()">Criar nova tarefa</a></p>
+    </ng-template>
+  </div>
+</div>
